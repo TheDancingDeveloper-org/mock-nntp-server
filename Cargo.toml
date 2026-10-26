@@ -1,0 +1,23 @@
+[package]
+name = "mock-nntp-server"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Scriptable mock NNTP server with yEnc and PAR2 fixtures, for testing Usenet download clients"
+license = "MIT"
+repository = "https://github.com/TheDancingDeveloper-org/mock-nntp-server"
+publish = true
+
+[dependencies]
+anyhow = "1"
+nzb-nntp = { version = "0.2.27", features = ["test-support"] }
+tokio = { version = "1", features = ["full"] }
+yenc-simd = { version = "0.1.1" }
+clap = { version = "4", features = ["derive"] }
+# PAR2 fixtures: packet MD5s, IFSC CRC32s, and the recovery-slice encoder.
+md-5 = "0.11"
+crc32fast = "1"
+rust-par2 = { version = "0.2.0" }
+
+[dev-dependencies]
+tempfile = "3"
